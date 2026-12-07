@@ -413,6 +413,60 @@ def main():
         st.subheader("28-Day Rolling Backtest Comparison (672 Hours)")
         st.dataframe(comparison_df, width="stretch", hide_index=True)
 
+        # Visual Model Comparison Charts (Error & CPU Runtime)
+        mc_col1, mc_col2 = st.columns(2)
+        with mc_col1:
+            err_fig = go.Figure()
+            err_fig.add_trace(
+                go.Bar(
+                    x=comparison_df["Model"],
+                    y=comparison_df["Test MAE"],
+                    name="Test MAE",
+                    marker_color="#1f77b4",
+                    text=comparison_df["Test MAE"].round(2),
+                    textposition="outside",
+                )
+            )
+            err_fig.add_trace(
+                go.Bar(
+                    x=comparison_df["Model"],
+                    y=comparison_df["Test RMSE"],
+                    name="Test RMSE",
+                    marker_color="#ff7f0e",
+                    text=comparison_df["Test RMSE"].round(2),
+                    textposition="outside",
+                )
+            )
+            err_fig.update_layout(
+                title="Test Error by Approach (Lower is Better)",
+                barmode="group",
+                yaxis_title="Hourly Rentals Error",
+                height=340,
+                margin=dict(l=20, r=20, t=45, b=20),
+                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+            )
+            st.plotly_chart(err_fig, width="stretch")
+
+        with mc_col2:
+            rt_fig = go.Figure()
+            rt_fig.add_trace(
+                go.Bar(
+                    x=comparison_df["Model"],
+                    y=comparison_df["CPU Runtime (s)"],
+                    name="CPU Runtime (s)",
+                    marker_color="#1db954",
+                    text=comparison_df["CPU Runtime (s)"].round(2),
+                    textposition="outside",
+                )
+            )
+            rt_fig.update_layout(
+                title="28-Day Rolling CPU Runtime (600s SLA Limit)",
+                yaxis_title="Seconds (CPU)",
+                height=340,
+                margin=dict(l=20, r=20, t=45, b=20),
+            )
+            st.plotly_chart(rt_fig, width="stretch")
+
         # Actual measured CPU runtime KPIs (from metadata.json, never static)
         rt1, rt2, rt3 = st.columns(3)
         rt1.metric("Rolling Backtest CPU Time", f"{metadata['rolling_backtest_cpu_sec']:.2f} s")
@@ -431,8 +485,41 @@ def main():
         st.subheader("Error Breakdown by Operating Condition")
         st.dataframe(segment_df, width="stretch", hide_index=True)
 
-        st.subheader("Hyperparameter Tuning Results (Pre-Test Rolling Validation)")
+        st.subheader("Main Tuning Results (Pre-Test Rolling Validation)")
+        tune_fig = go.Figure()
+        tune_fig.add_trace(
+            go.Bar(
+                x=tuning_df["experiment"],
+                y=tuning_df["train_mae"],
+                name="Train MAE",
+                marker_color="#6e7681",
+            )
+        )
+        tune_fig.add_trace(
+            go.Bar(
+                x=tuning_df["experiment"],
+                y=tuning_df["val_mae"],
+                name="Validation MAE",
+                marker_color="#1f77b4",
+            )
+        )
+        tune_fig.update_layout(
+            title="Pre-Test Rolling CV: Train vs. Validation MAE Across Configurations",
+            barmode="group",
+            yaxis_title="MAE (Rentals/hr)",
+            height=340,
+            margin=dict(l=20, r=20, t=45, b=40),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        )
+        st.plotly_chart(tune_fig, width="stretch")
         st.dataframe(tuning_df, width="stretch", hide_index=True)
+        st.caption(
+            "Tuning Summary: Moving from compact to extended lags improved Validation MAE (57.88 -> 54.53). "
+            "Adding L1/L2 regularization and depth/leaf constraints (num_leaves=40, max_depth=8, min_child_samples=45, "
+            "reg_alpha=1.5, reg_lambda=8.0) reduced the train-val overfit gap from 40.09 to 30.61 while keeping "
+            "Validation MAE at 54.89 and achieving the best held-out Test RMSE (66.83). "
+            "MSTL + ETS was configured with daily (24h) and weekly (168h) seasonalities on a 28-day trailing window."
+        )
 
     with tab3:
         st.subheader("28-Day Quantitative Faithfulness Audit (672 Test Hours)")
