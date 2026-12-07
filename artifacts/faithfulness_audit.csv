@@ -1,0 +1,6 @@
+Audit Check,Measured Result
+Max raw TreeSHAP additivity gap (672 hrs),2.61e-12 bikes
+Max daily non-negative clipping gap (28 days),84.486 bikes
+Weather neutralization sign match (28 days),71.4% (20/28 days)
+Recent-demand neutralization sign match (28 days),85.7% (24/28 days)
+Attribution vs. counterfactual shift correlation (r),r = 0.979

@@ -1,0 +1,4 @@
+Segment,Hours,Baseline MAE,Time-Series MAE,LightGBM MAE
+Regular Workdays,406,58.85,53.93,40.79
+Weekends,182,53.49,56.37,45.24
+Holidays / Prior Bad Weather,84,101.29,62.75,34.09

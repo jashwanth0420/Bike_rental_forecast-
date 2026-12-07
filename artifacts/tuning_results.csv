@@ -1,0 +1,9 @@
+experiment,feature_set,num_leaves,max_depth,min_child_samples,reg_alpha,reg_lambda,train_mae,val_mae,overfit_gap,val_rmse,cv_time_sec
+3. Extended features (unregularized),extended,63,-1,20,0.0,0.0,14.44,54.53,40.09,92.18,6.0
+"6. Extended + moderate leaves (40, depth=8)",extended,40,8,45,1.5,8.0,24.29,54.89,30.61,93.27,3.41
+4. Extended + balanced depth & L1/L2 reg,extended,31,7,40,1.0,5.0,24.27,55.07,30.8,92.44,2.87
+5. Extended + strong anti-overfit reg,extended,24,6,60,2.0,10.0,28.23,55.47,27.24,94.11,2.43
+8. Extended + recent 365-day window (reg),extended,31,7,40,1.0,5.0,29.38,56.04,26.66,94.61,1.65
+"7. Extended + shallow trees (leaves=15, depth=5)",extended,15,5,40,1.0,5.0,28.97,56.11,27.13,93.5,1.29
+2. Medium features + 7d stats,medium,31,7,30,0.5,2.0,26.2,56.8,30.6,95.11,1.7
+1. Compact features + default reg,compact,31,7,30,0.5,2.0,28.72,57.88,29.16,98.5,1.56

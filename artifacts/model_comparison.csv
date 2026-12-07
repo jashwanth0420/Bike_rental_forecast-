@@ -1,0 +1,4 @@
+Model,Test MAE,Test RMSE,MAE Improvement vs Baseline (%),CPU Runtime (s),Complexity,Selected
+Baseline (Same-Hour Last Week),62.7,110.02,0.0,0.0,Low (seasonal lag lookup),False
+MSTL + ETS (Time-Series),55.7,79.48,11.2,3.34,Medium (multi-seasonal decomposition + ETS),False
+LightGBM (Feature ML),41.15,66.83,34.4,21.8,Medium (gradient-boosted trees + TreeSHAP),True

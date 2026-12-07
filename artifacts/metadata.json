@@ -1,0 +1,21 @@
+{
+  "best_config": {
+    "feature_set": "extended",
+    "num_leaves": 40,
+    "max_depth": 8,
+    "learning_rate": 0.03,
+    "n_estimators": 500,
+    "training_window_days": null,
+    "subsample": 0.8,
+    "colsample_bytree": 0.75,
+    "min_child_samples": 45,
+    "reg_alpha": 1.5,
+    "reg_lambda": 8.0
+  },
+  "tuning_cpu_sec": 20.93,
+  "rolling_backtest_cpu_sec": 25.14,
+  "total_cpu_runtime_sec": 46.07,
+  "test_start": "2012-12-04",
+  "test_end": "2012-12-31",
+  "test_hours": 672
+}
